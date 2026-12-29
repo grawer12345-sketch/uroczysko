@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UROCZYSKO skysawa, pokaz</title>
+<body style="background:#79a5ca;font-family:sans-serif">
+<p id="m">Wczytuję…</p>
+<script>
+fetch("../uroczysko.html").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+t=t.replace("ESC={B:[],A:[]}","ESC={B:[4,5,17,20,24,25,26,27,29,33,34,35,36,37],A:[]}").replace("#esc{display:none!important}","");
+document.open();document.write(t);document.close();
+}).catch(function(){document.getElementById("m").textContent="Nie udało się wczytać strony. Odśwież ją."});
+</script>
